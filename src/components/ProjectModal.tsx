@@ -103,33 +103,25 @@ export function ProjectModal({
       }}
     >
       <div
-        className="w-full max-w-lg border p-7 sm:p-8 shadow-2xl"
+        className="w-full max-w-lg rounded-2xl border p-7 sm:p-8 shadow-2xl"
         style={{
-          backgroundColor: 'var(--bg)',
+          backgroundColor: 'var(--panel)',
           borderColor: 'var(--line)',
           color: 'var(--ink)',
         }}
       >
-        <div className="flex items-start justify-between gap-4 mb-6">
-          <div>
-            <p
-              className="font-mono text-[11px] tracking-[0.12em] uppercase mb-2"
-              style={{ color: 'var(--accent)' }}
-            >
-              {editingProject ? 'Edit entry' : 'New project'}
-            </p>
-            <h3
-              id="project-modal-title"
-              className="text-2xl sm:text-3xl font-bold tracking-[-0.04em]"
-            >
-              {editingProject ? 'Update project' : 'Add a project'}
-            </h3>
-          </div>
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <h3
+            id="project-modal-title"
+            className="font-serif text-3xl sm:text-4xl font-semibold tracking-[-0.02em]"
+          >
+            {editingProject ? 'Update project' : 'Add a project'}
+          </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="rounded-full p-2 border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
             style={{
               borderColor: 'var(--line)',
               color: 'var(--muted)',
@@ -142,7 +134,7 @@ export function ProjectModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-mono text-[11px] tracking-[0.08em] uppercase mb-1.5" style={{ color: 'var(--muted)' }}>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: 'var(--muted)' }}>
                 Title (Line 1) *
               </label>
               <input
@@ -150,13 +142,13 @@ export function ProjectModal({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Smart Attendance"
-                className="w-full px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
+                className="w-full rounded-xl px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
                 style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
                 required
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] tracking-[0.08em] uppercase mb-1.5" style={{ color: 'var(--muted)' }}>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: 'var(--muted)' }}>
                 Italic Accent (Line 2)
               </label>
               <input
@@ -164,14 +156,14 @@ export function ProjectModal({
                 value={emphasis}
                 onChange={(e) => setEmphasis(e.target.value)}
                 placeholder="e.g. tracker."
-                className="w-full px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
+                className="w-full rounded-xl px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
                 style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-mono text-[11px] tracking-[0.08em] uppercase mb-1.5" style={{ color: 'var(--muted)' }}>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: 'var(--muted)' }}>
               Story & Summary *
             </label>
             <textarea
@@ -179,7 +171,7 @@ export function ProjectModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="What problem does it solve and what did you learn building it?"
-              className="w-full px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none resize-none"
+              className="w-full rounded-xl px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none resize-none"
               style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
               required
             />
@@ -187,7 +179,7 @@ export function ProjectModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block font-mono text-[11px] tracking-[0.08em] uppercase mb-1.5" style={{ color: 'var(--muted)' }}>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: 'var(--muted)' }}>
                 Stack (separated by ·)
               </label>
               <input
@@ -195,12 +187,12 @@ export function ProjectModal({
                 value={stack}
                 onChange={(e) => setStack(e.target.value)}
                 placeholder="Python · FastAPI · MySQL"
-                className="w-full px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
+                className="w-full rounded-xl px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
                 style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] tracking-[0.08em] uppercase mb-1.5" style={{ color: 'var(--muted)' }}>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: 'var(--muted)' }}>
                 Year
               </label>
               <input
@@ -208,7 +200,7 @@ export function ProjectModal({
                 value={year}
                 onChange={(e) => setYear(e.target.value)}
                 placeholder="2026"
-                className="w-full px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none font-mono tabular-nums"
+                className="w-full rounded-xl px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none font-mono tabular-nums"
                 style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </div>
@@ -216,7 +208,7 @@ export function ProjectModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-mono text-[11px] tracking-[0.08em] uppercase mb-1.5" style={{ color: 'var(--muted)' }}>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: 'var(--muted)' }}>
                 GitHub Repository URL
               </label>
               <input
@@ -224,12 +216,12 @@ export function ProjectModal({
                 value={repoUrl}
                 onChange={(e) => setRepoUrl(e.target.value)}
                 placeholder="https://github.com/..."
-                className="w-full px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
+                className="w-full rounded-xl px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
                 style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </div>
             <div>
-              <label className="block font-mono text-[11px] tracking-[0.08em] uppercase mb-1.5" style={{ color: 'var(--muted)' }}>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: 'var(--muted)' }}>
                 Live Demo URL
               </label>
               <input
@@ -237,7 +229,7 @@ export function ProjectModal({
                 value={demoUrl}
                 onChange={(e) => setDemoUrl(e.target.value)}
                 placeholder="https://..."
-                className="w-full px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
+                className="w-full rounded-xl px-3.5 py-2.5 text-sm border bg-transparent focus:outline-none"
                 style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
               />
             </div>
@@ -253,18 +245,14 @@ export function ProjectModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] border transition-colors cursor-pointer"
+              className="rounded-full px-5 py-2.5 text-xs font-medium border transition-colors cursor-pointer"
               style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] transition-opacity hover:opacity-90 cursor-pointer"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-ink)',
-              }}
+              className="vermora-cta rounded-full px-6 py-2.5 text-xs font-semibold transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               {editingProject ? 'Save changes' : 'Add to portfolio'}
             </button>

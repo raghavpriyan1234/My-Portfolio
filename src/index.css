@@ -3,44 +3,55 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --bg: #f5f3ed;
-  --bg-glow: rgba(133, 155, 255, 0.2);
-  --ink: #171a22;
-  --muted: #585c69;
-  --line: rgba(20, 25, 40, 0.16);
-  --panel: #ece8de;
-  --accent: #a66a09;
+  --bg: #f6f1eb;
+  --bg-glow: rgba(232, 102, 42, 0.14);
+  --bg-glow-secondary: rgba(240, 138, 75, 0.1);
+  --ink: #1a120e;
+  --muted: #6b5d54;
+  --line: rgba(26, 18, 14, 0.13);
+  --panel: #ede5dc;
+  --panel-hover: #e4d9cd;
+  --accent: #c94f18;
+  --accent-bright: #e8662a;
+  --accent-grad: linear-gradient(135deg, #e8662a 0%, #c94f18 100%);
   --accent-ink: #ffffff;
-  --blue: #526dd4;
-  --card-grad-start: #757eb1;
-  --card-grad-end: #f0e9d8;
-  --card-ink: #171a22;
-  --card-muted: rgba(23, 26, 34, 0.65);
-  --project-empty-bg: linear-gradient(140deg, rgba(132, 157, 255, 0.24), rgba(246, 244, 237, 0.85));
-  --project-alt-bg: radial-gradient(circle at 75% 20%, rgba(183, 120, 17, 0.12), transparent 35%), #efede5;
+  --card-grad-start: #2c1c15;
+  --card-grad-end: #140d0a;
+  --card-ink: #f3ece6;
+  --card-muted: rgba(243, 236, 230, 0.68);
+  --project-empty-bg: radial-gradient(circle at 85% 15%, rgba(232, 102, 42, 0.12), transparent 55%), #ede5dc;
+  --project-alt-bg: radial-gradient(circle at 20% 85%, rgba(240, 138, 75, 0.14), transparent 55%), #e9e0d6;
 }
 
 .dark {
-  --bg: #0d1018;
-  --bg-glow: rgba(90, 105, 194, 0.15);
-  --ink: #f4f0e7;
-  --muted: #9a9da8;
-  --line: rgba(244, 240, 231, 0.15);
-  --panel: #151a27;
-  --accent: #f1c75b;
-  --accent-ink: #12151d;
-  --blue: #849dff;
-  --card-grad-start: #292f4e;
-  --card-grad-end: #121725;
-  --card-ink: #f0ecde;
-  --card-muted: rgba(244, 240, 231, 0.62);
-  --project-empty-bg: linear-gradient(140deg, rgba(79, 91, 163, 0.24), rgba(17, 21, 33, 0.82));
-  --project-alt-bg: radial-gradient(circle at 75% 20%, rgba(241, 199, 91, 0.13), transparent 30%), #151a27;
+  --bg: #0b0807;
+  --bg-glow: rgba(232, 102, 42, 0.2);
+  --bg-glow-secondary: rgba(240, 138, 75, 0.11);
+  --ink: #f3ece6;
+  --muted: #b3a8a0;
+  --line: rgba(243, 236, 230, 0.12);
+  --panel: #15100d;
+  --panel-hover: #1f1612;
+  --accent: #f08a4b;
+  --accent-bright: #ffb27a;
+  --accent-grad: linear-gradient(135deg, #f08a4b 0%, #e8662a 100%);
+  --accent-ink: #1a0b05;
+  --card-grad-start: #261913;
+  --card-grad-end: #0f0a08;
+  --card-ink: #f3ece6;
+  --card-muted: rgba(243, 236, 230, 0.64);
+  --project-empty-bg: radial-gradient(circle at 85% 15%, rgba(232, 102, 42, 0.16), transparent 52%), #15100d;
+  --project-alt-bg: radial-gradient(circle at 18% 82%, rgba(240, 138, 75, 0.13), transparent 52%), #18110e;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
 }
 
 html,
@@ -53,9 +64,33 @@ body {
 }
 
 .portfolio-canvas {
-  background: radial-gradient(circle at 78% 8%, var(--bg-glow), transparent 28rem), var(--bg);
+  background:
+    radial-gradient(ellipse 46% 42% at 76% 14%, var(--bg-glow), transparent 72%),
+    radial-gradient(ellipse 38% 36% at 16% 84%, var(--bg-glow-secondary), transparent 74%),
+    var(--bg);
   color: var(--ink);
   transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+.vermora-cta {
+  background: var(--accent-grad);
+  color: var(--accent-ink);
+  box-shadow: 0 10px 30px -10px rgba(232, 102, 42, 0.55);
+}
+
+.vermora-cta:hover {
+  box-shadow: 0 14px 36px -8px rgba(240, 138, 75, 0.65);
+}
+
+.vermora-card {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vermora-card:hover {
+  background-color: var(--panel-hover);
+  border-color: rgba(240, 138, 75, 0.36);
 }
 
 .film-grain {
@@ -81,19 +116,8 @@ body {
   animation-play-state: paused;
 }
 
-@keyframes slow-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-slow-spin {
-  animation: slow-spin 14s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-slow-spin {
+  .animate-marquee {
     animation: none;
   }
 }
